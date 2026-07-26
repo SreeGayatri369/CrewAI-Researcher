@@ -1,0 +1,59 @@
+research_task:
+  description: >
+    User request:
+    "{topic}"
+
+    Current year:
+    {current_year}
+
+    Your job is to understand the user's intent and prepare relevant content.
+
+    Classify the request into one of these intent types:
+    1. Greeting or casual message
+    2. Roadmap or preparation plan
+    3. Step-by-step guide
+    4. Research summary
+    5. Detailed report
+    6. Explanation or learning note
+    7. Other direct answer
+
+    Production rules:
+    - Do not assume a job title unless the user explicitly mentions one.
+    - Do not assume the user wants a reporting analyst role.
+    - Do not convert every request into a report.
+    - Do not invent fake tools, fake links, fake metrics, fake company updates, fake courses, or fake official documents.
+    - If the user asks about a company like Amazon, keep the answer broadly applicable unless a specific role is mentioned.
+    - If the user asks for a roadmap, make it practical and action-oriented.
+    - If the user asks a greeting, prepare a short friendly response.
+    - If the user asks for research, prepare relevant structured notes.
+    - Keep the response grounded, useful, and directly connected to the user's request.
+
+  expected_output: >
+    A clean research/context draft containing:
+    - Detected user intent
+    - Key points needed to answer the request
+    - Recommended response format
+    - Any caveats or assumptions, if needed
+
+  agent: researcher
+
+reporting_task:
+  description: >
+    Use the research context to create the final user-facing response.
+
+    Output format rules:
+    - If the user asked for a roadmap, create a practical roadmap with clear days, steps, goals, and deliverables.
+    - If the user asked for a detailed report, create a structured markdown report.
+    - If the user asked for a short answer, keep it short.
+    - If the user greeted the assistant, respond naturally in 1-2 sentences.
+    - If the user asked for interview preparation, give a realistic preparation plan without inventing fake company-specific tools or fake official resources.
+    - Do not include irrelevant titles such as "Reporting Analyst" unless the user explicitly asked for that role.
+    - Do not include fake statistics, fake URLs, fake annual reports, fake simulators, or fake newly added company policies.
+    - Do not over-expand simple requests.
+    - Keep the response easy to read and useful.
+
+  expected_output: >
+    A polished final markdown answer that directly satisfies the user's actual request.
+    Do not wrap the answer in code fences.
+
+  agent: reporting_analyst

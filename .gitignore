@@ -16,3 +16,8 @@ report.m*
 __pycache__/
 *.pyc
 report.md
+.env
+.venv/
+__pycache__/
+*.pyc
+report.md
